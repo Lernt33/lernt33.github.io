@@ -6,8 +6,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@600&family=Playfair+Display:wght@700&family=Montserrat:wght@700&family=Great+Vibes&display=swap"
           rel="stylesheet">
-    <title>💘 Valentine?</title>
+    <title>Valentine?</title>
     <link rel="icon" type="image/x-icon" href="https://images.icon-icons.com/317/PNG/512/heart-icon_34407.png">
+
     <style>
         :root {
             --bg1: #ff6aa2;
@@ -18,9 +19,7 @@
             --no: #ef4444;
         }
 
-        * {
-            box-sizing: border-box
-        }
+        * { box-sizing: border-box }
 
         body {
             margin: 0;
@@ -29,9 +28,10 @@
             place-items: center;
             font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
             color: var(--text);
-            background: radial-gradient(1200px 800px at 20% 10%, #fff6, transparent 60%),
-            radial-gradient(900px 600px at 80% 20%, #fff5, transparent 55%),
-            linear-gradient(135deg, var(--bg1), var(--bg2));
+            background:
+                radial-gradient(1200px 800px at 20% 10%, #fff6, transparent 60%),
+                radial-gradient(900px 600px at 80% 20%, #fff5, transparent 55%),
+                linear-gradient(135deg, var(--bg1), var(--bg2));
             overflow: hidden;
         }
 
@@ -40,7 +40,6 @@
             inset: 0;
             pointer-events: none;
             opacity: .25;
-            filter: blur(.2px);
         }
 
         .heart {
@@ -53,7 +52,8 @@
             animation: floatUp linear infinite;
         }
 
-        .heart::before, .heart::after {
+        .heart::before,
+        .heart::after {
             content: "";
             position: absolute;
             width: 16px;
@@ -62,66 +62,43 @@
             border-radius: 50%;
         }
 
-        .heart::before {
-            left: -8px;
-            top: 0
-        }
-
-        .heart::after {
-            left: 0;
-            top: -8px
-        }
+        .heart::before { left: -8px; top: 0 }
+        .heart::after { left: 0; top: -8px }
 
         @keyframes floatUp {
-            from {
-                transform: translateY(110vh) rotate(45deg);
-            }
-            to {
-                transform: translateY(-20vh) rotate(45deg);
-            }
+            from { transform: translateY(110vh) rotate(45deg); }
+            to { transform: translateY(-20vh) rotate(45deg); }
         }
 
         .card {
             width: min(680px, 92vw);
             background: var(--card);
-            border: 1px solid #ffffffaa;
             border-radius: 24px;
             box-shadow: 0 20px 80px #0002;
             padding: 28px 22px;
             text-align: center;
             backdrop-filter: blur(10px);
-            position: relative;
         }
 
         h1 {
             margin: 0 0 8px;
             font-size: clamp(22px, 4vw, 40px);
-            letter-spacing: .2px;
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
             justify-content: center;
-            line-height: 1.15;
-            gap: 10px;
         }
 
         h2 {
             font-size: clamp(20px, 4.5vw, 36px);
-            margin: 0 0 8px;
-            line-height: 1.15;
+            margin: 0 0 10px;
         }
 
         p {
             margin: 0 0 18px;
             font-size: clamp(14px, 2.2vw, 18px);
             opacity: .85;
-            line-height: 1.35;
         }
 
         .name {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
             width: 170px;
             height: 44px;
             border-radius: 999px;
@@ -130,53 +107,31 @@
             font-weight: 700;
             font-size: 20px;
             line-height: 44px;
-            overflow: hidden;
-            transition: font-family .4s ease, transform .2s ease;
         }
 
         .stage {
             margin-top: 18px;
             position: relative;
-            width: 100%;
-            height: clamp(170px, 30vw, 220px);
+            height: 220px;
         }
 
         .btns {
             position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
+            inset: 0;
             display: flex;
             gap: 14px;
             justify-content: center;
             align-items: center;
-            flex-wrap: wrap;
-            width: min(520px, 92%);
-            z-index: 2;
         }
 
         button {
             border: none;
             border-radius: 999px;
-            padding: 14px 20px;
+            padding: 14px 24px;
             font-size: 16px;
             font-weight: 700;
             cursor: pointer;
             box-shadow: 0 10px 24px #0002;
-            transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
-            user-select: none;
-            touch-action: manipulation;
-            white-space: nowrap;
-        }
-
-        button:hover {
-            transform: translateY(-1px) scale(1.01);
-            box-shadow: 0 14px 30px #0002;
-        }
-
-        button:active {
-            transform: translateY(1px) scale(.99);
-            filter: brightness(.98);
         }
 
         #yesBtn {
@@ -184,7 +139,8 @@
             color: white;
         }
 
-        #noBtnStatic {
+        #noBtnStatic,
+        #noBtnRun {
             background: var(--no);
             color: white;
         }
@@ -192,128 +148,45 @@
         #noBtnRun {
             display: none;
             position: absolute;
-            left: 0;
-            top: 0;
-            background: var(--no);
-            color: white;
-            z-index: 3;
         }
 
         .msg {
             display: none;
-            margin-top: 14px;
-            padding: 16px 14px;
-            border-radius: 18px;
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 16px;
             background: #22c55e14;
             border: 1px solid #22c55e40;
             font-weight: 700;
         }
 
-        .msg small {
-            display: block;
-            margin-top: 6px;
-            font-weight: 600;
-            opacity: .75;
-        }
-
-        .spark {
-            position: fixed;
-            pointer-events: none;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #fff;
-            animation: pop .6s ease-out forwards;
-            box-shadow: 0 0 24px #fff8;
-        }
-
-        @keyframes pop {
-            from {
-                transform: translate(-50%, -50%) scale(.7);
-                opacity: 1;
-            }
-            to {
-                transform: translate(-50%, -50%) scale(2.2);
-                opacity: 0;
-            }
-        }
-
-        /* ✅ phone responsive: <= 600px buttons one under another */
-        @media (max-width: 600px) {
-            .card {
-                padding: 24px 16px;
-            }
-
-            .stage {
-                height: clamp(210px, 44vw, 320px);
-            }
-
-            /* more room vertically */
-            .btns {
-                flex-direction: column;
-                flex-wrap: nowrap;
-                gap: 12px;
-                width: min(420px, 92%);
-            }
-
-            button {
-                width: min(320px, 88vw);
-            }
-        }
-
-        @media (max-width: 420px) {
-            button {
-                padding: 14px 18px;
-                font-size: 16px;
-            }
-
-            .name {
-                width: 160px;
-            }
-        }
-
-        .stage {
-            overflow: visible;
-        }
-
-        .card {
-            overflow: visible;
-        }
-
-        /* ✅ photo shown after YES */
         .photoWrap {
             display: none;
-            margin-top: 14px;
+            margin-top: 16px;
         }
 
         .photoFrame {
             padding: 12px;
             border-radius: 22px;
-            background: linear-gradient(135deg, #ffffffcc, #ffffff80);
-            border: 1px solid #ffffffaa;
+            background: #fff;
             box-shadow: 0 18px 60px #0002;
-            backdrop-filter: blur(8px);
             width: min(520px, 92%);
-            margin: 0 auto;
+            margin: auto;
         }
 
         .photoFrame img {
             width: 100%;
-            height: auto;
-            display: block;
             border-radius: 16px;
-            border: 1px solid #00000012;
         }
 
-        /* 🌸 INTRO LOADER */
         #introLoader {
             position: fixed;
             inset: 0;
-            z-index: 9999;
             background: linear-gradient(135deg, #ff6aa2, #7aa7ff);
             display: grid;
             place-items: center;
-            transition: opacity 1.2s ease, visibility 1.2s ease;
+            transition: opacity 1s ease, visibility 1s ease;
+            z-index: 9999;
         }
 
         #introLoader.hide {
@@ -321,458 +194,115 @@
             visibility: hidden;
         }
 
-        /* сцена */
         .scene {
             position: relative;
-            width: min(700px, 90vw);
-            height: 320px;
-            display: flex;
-            justify-content: center; /* 👈 жёсткий центр */
-            align-items: flex-start;
+            width: 700px;
+            height: 300px;
         }
 
-        /* картинки */
         .scene img {
             position: absolute;
             max-width: 180px;
-            user-select: none;
-            pointer-events: none;
-        }
-
-        /* позиции */
-        .cupid {
-            position: relative; /* ❗️не absolute */
-            margin-top: -10px;
-            max-width: 180px;
-            animation: cupidLook 6s ease-in-out infinite;
-            transform-origin: center;
-        }
-
-
-        .me {
-            bottom: 0;
-            left: 0;
-        }
-
-        .her {
-            bottom: 0;
-            right: 0;
-        }
-
-        /* 🌊 покачивание */
-        .float {
-            animation: floatSway 4s ease-in-out infinite;
-        }
-
-        .me {
-            animation-delay: 0s;
-        }
-
-        .her {
-            animation-delay: 1s;
         }
 
         .cupid {
-            animation-delay: 2s;
+            left: 50%;
+            transform: translateX(-50%);
         }
 
-        @keyframes cupidLook {
-            0% {
-                transform: translateY(0) scaleX(1);
-            }
-            25% {
-                transform: translateY(-8px) scaleX(1);
-            }
-            50% {
-                transform: translateY(-12px) scaleX(-1); /* 👈 смотрит в другую сторону */
-            }
-            75% {
-                transform: translateY(-8px) scaleX(-1);
-            }
-            100% {
-                transform: translateY(0) scaleX(1);
-            }
-        }
+        .me { left: 0; bottom: 0; }
+        .her { right: 0; bottom: 0; }
 
-        @keyframes floatSway {
-            0% {
-                transform: translateY(0) rotate(-1deg);
-            }
-            50% {
-                transform: translateY(-10px) rotate(1deg);
-            }
-            100% {
-                transform: translateY(0) rotate(-1deg);
-            }
-        }
-
-        /* текст */
         .loadingText {
             margin-top: 30px;
             font-size: 20px;
             font-weight: 700;
             color: white;
-            opacity: 0.9;
-            font-family: 'Montserrat', sans-serif;
         }
-
     </style>
 </head>
-<body>
-<div class="hearts" id="hearts"></div>
-<!-- 💘 INTRO / PRELOADER -->
-<div id="introLoader">
-    <div class="scene">
-        <img src="https://i.ibb.co/RTpvhvPL/kupidon.png" class="cupid" alt="Cupid">
-        <img src="https://i.ibb.co/Lz04gMg8/Olivia.png" class="float me" alt="Me">
-        <img src="https://i.ibb.co/mVJyTthS/George.png" class="float her" alt="Her">
-    </div>
 
-    <div class="loadingText">
-        Loading something special… 💖
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div id="introLoader">
+    <div>
+        <div class="scene">
+            <img src="https://i.ibb.co/RTpvhvPL/kupidon.png" class="cupid">
+        </div>
+        <div class="loadingText">Loading something special...</div>
     </div>
 </div>
 
 <main class="card">
-    <div style="font-size:34px">💌</div>
-
     <div id="intro">
-        <h1>
-            <span class="name" id="herName">[Her Name]</span>
-        </h1>
-        <h2>will you be my Valentine?</h2>
-
+        <h1><span class="name" id="herName">Olivia</span></h1>
+        <h2>Will you be my Valentine?</h2>
         <p>
-            Sorry I can’t be there in person, <br>
-            but I’ll still try to do everything I can to make you happy 😄
+            Sorry I can’t be there in person,<br>
+            but I’ll still try to make you happy.
         </p>
     </div>
 
-
     <section class="stage" id="stage">
-        <div class="btns" id="btns">
-            <button id="yesBtn">Yes 💖</button>
-            <button id="noBtnStatic">No 🙈</button>
+        <div class="btns">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtnStatic">No</button>
         </div>
-
-        <button id="noBtnRun">No 🙈</button>
+        <button id="noBtnRun">No</button>
     </section>
 
     <div class="msg" id="msg">
-        Awww!! 🥰💘
-        <small>Let’s make this our new Snap wallpaper 💕</small>
+        I knew it.
     </div>
 
-    <!-- ✅ photo appears after YES -->
     <div class="photoWrap" id="photoWrap">
         <div class="photoFrame">
-            <img id="photo" alt="Us 💘">
+            <img id="photo" src="https://i.ibb.co/wNCQxT4g/oli-n-george.png">
         </div>
     </div>
-
 </main>
 
 <script>
-    // ⏳ INTRO TIMING
     window.addEventListener("load", () => {
-        const intro = document.getElementById("introLoader");
-
-        // задержка для "медленной магической загрузки"
         setTimeout(() => {
-            intro.classList.add("hide");
-        }, 6000); // ⬅️ 3.5 секунды
+            document.getElementById("introLoader").classList.add("hide");
+        }, 6000);
     });
 
-    // ---- set name quickly here ----
-    const HER_NAME = "Olivia";
-    const IMG_URL = "https://i.ibb.co/wNCQxT4g/oli-n-george.png";
-    const nameEl = document.getElementById("herName");
-    nameEl.textContent = HER_NAME;
-
-    // ---- floating hearts background ----
-    const hearts = document.getElementById("hearts");
-    const makeHearts = (count = 28) => {
-        hearts.innerHTML = "";
-        for (let i = 0; i < count; i++) {
-            const h = document.createElement("div");
-            h.className = "heart";
-            const size = 10 + Math.random() * 18;
-            h.style.width = h.style.height = size + "px";
-            h.style.left = (Math.random() * 100) + "vw";
-            h.style.animationDuration = (6 + Math.random() * 10) + "s";
-            h.style.animationDelay = (-Math.random() * 10) + "s";
-            h.style.opacity = (0.25 + Math.random() * 0.55).toFixed(2);
-            hearts.appendChild(h);
-        }
-    };
-    makeHearts();
-
-    // ---- sparkle click effect ----
-    const sparkle = (x, y) => {
-        const s = document.createElement("div");
-        s.className = "spark";
-        s.style.left = x + "px";
-        s.style.top = y + "px";
-        document.body.appendChild(s);
-        setTimeout(() => s.remove(), 650);
-    };
-    document.addEventListener("click", (e) => sparkle(e.clientX, e.clientY));
-
-    // ---- buttons logic ----
-    const stage = document.getElementById("stage");
     const yesBtn = document.getElementById("yesBtn");
-    const noBtnStatic = document.getElementById("noBtnStatic");
-    const noBtnRun = document.getElementById("noBtnRun");
-    const msg = document.getElementById("msg");
+    const noStatic = document.getElementById("noBtnStatic");
+    const noRun = document.getElementById("noBtnRun");
+    const stage = document.getElementById("stage");
 
-    let noCount = 0;
-    let runEnabled = false;
+    let enabled = false;
 
-    const texts = [
-        "No 🙈",
-        "Don't be like visa officer😳",
-        "Wait… 😅",
-        "Pls don’t 😭",
-        "Think again 🥺",
-        "Hey… I’m still here 😶",
-        "Olivia, nooooooo😬",
-        "Don't even try😵",
-        "Okay stop chasing me 😩",
-        "This is bullying 😭",
-        "I refuse…🙃",
-        "You won’t catch me 😏",
-        "I believe in YES 😌",
-        "Just press YES already 💖",
-        "We both know the answer 😘",
-        "Fine… I surrender 😵",
-        "But YES is nicer 🥰",
-        "Olivia, I tried😭",
-    ];
-
-    function clamp(v, min, max) {
-        return Math.max(min, Math.min(max, v));
-    }
-
-    function isLandscape() {
-        return window.matchMedia && window.matchMedia("(orientation: landscape)").matches;
-    }
-
-    function isMobile() {
-        return window.matchMedia && window.matchMedia("(max-width: 600px)").matches;
-    }
-
-    function getForbiddenBox(stageRect, yesRect, pad) {
-        const yesX = yesRect.left - stageRect.left;
-        const yesY = yesRect.top - stageRect.top;
-
-        return {
-            x1: yesX - pad,
-            y1: yesY - pad,
-            x2: yesX + yesRect.width + pad,
-            y2: yesY + yesRect.height + pad
-        };
-    }
-
-    function overlapsForbidden(x, y, btnW, btnH, f) {
-        const bx1 = x;
-        const by1 = y;
-        const bx2 = x + btnW;
-        const by2 = y + btnH;
-        return !(bx2 < f.x1 || bx1 > f.x2 || by2 < f.y1 || by1 > f.y2);
-    }
-
-    function placeRunNearStatic() {
-        const stageRect = stage.getBoundingClientRect();
-        const staticRect = noBtnStatic.getBoundingClientRect();
-
-        const x = staticRect.left - stageRect.left;
-        const y = staticRect.top - stageRect.top;
-
-        noBtnRun.style.left = clamp(x, 8, stageRect.width - noBtnRun.offsetWidth - 8) + "px";
-        noBtnRun.style.top = clamp(y, 8, stageRect.height - noBtnRun.offsetHeight - 8) + "px";
-    }
-
-    function moveRunButton() {
-        noCount++;
-
-        const stageRect = stage.getBoundingClientRect();
-        const pad = 8;
-
-        const btnW = noBtnRun.offsetWidth;
-        const btnH = noBtnRun.offsetHeight;
-
-        const maxX = stageRect.width - btnW - pad;
-        const maxY = stageRect.height - btnH - pad;
-
-        // forbidden zone around YES (with padding)
-        const yesRect = yesBtn.getBoundingClientRect();
-        const safePad = Math.max(14, Math.round(yesRect.width * 0.12));
-        const forbidden = getForbiddenBox(stageRect, yesRect, safePad);
-
-        let x = pad, y = pad;
-
-        const isLandscape = () =>
-            window.matchMedia && window.matchMedia("(orientation: landscape)").matches;
-
-        const isMobile = () =>
-            window.matchMedia && window.matchMedia("(max-width: 600px)").matches;
-
-        // ✅ landscape: random ONLY by Y (X stays almost fixed)
-        if (isLandscape() && isMobile()) {
-            const currentX = parseFloat(noBtnRun.style.left || `${(stageRect.width - btnW) / 2}`);
-            x = clamp(currentX, pad, maxX);
-
-            // ✅ phone: allow Y to go OUTSIDE the stage box
-            if (isMobile()) {
-                // tune these two numbers to control how far it can go outside
-                const extraTop = Math.round(stageRect.height * 0.60);     // higher = can go further UP (negative top)
-                const extraBottom = Math.round(stageRect.height * 0.85);  // higher = can go further DOWN
-
-                const minY = -extraTop;
-                const maxYOut = (stageRect.height - btnH) + extraBottom;
-
-                y = minY + Math.random() * (maxYOut - minY);
-            } else {
-                // normal: keep inside stage
-                y = pad + Math.random() * Math.max(1, (maxY - pad));
-            }
-
-            // if overlaps YES zone, shift X left/right minimally (keeping Y random)
-            if (overlapsForbidden(x, y, btnW, btnH, forbidden)) {
-                const leftX = clamp(forbidden.x1 - btnW - 10, pad, maxX);
-                const rightX = clamp(forbidden.x2 + 10, pad, maxX);
-
-                if (!overlapsForbidden(leftX, y, btnW, btnH, forbidden)) x = leftX;
-                else if (!overlapsForbidden(rightX, y, btnW, btnH, forbidden)) x = rightX;
-                else x = (Math.abs(leftX - x) < Math.abs(rightX - x)) ? leftX : rightX;
-            }
-
-        } else {
-            // ✅ portrait/desktop: random X+Y (avoid YES)
-            let tries = 0;
-            do {
-                x = pad + Math.random() * Math.max(1, (maxX - pad));
-                y = pad + Math.random() * Math.max(1, (maxY - pad));
-                tries++;
-            } while (tries < 60 && overlapsForbidden(x, y, btnW, btnH, forbidden));
-
-            // fallback if screen is too tight
-            if (tries >= 60 && overlapsForbidden(x, y, btnW, btnH, forbidden)) {
-                x = clamp(forbidden.x1 - btnW - 10, pad, maxX);
-                y = clamp((forbidden.y1 + forbidden.y2) / 2 - btnH / 2, pad, maxY);
-
-                if (overlapsForbidden(x, y, btnW, btnH, forbidden)) x = clamp(forbidden.x2 + 10, pad, maxX);
-                if (overlapsForbidden(x, y, btnW, btnH, forbidden)) y = clamp(forbidden.y1 - btnH - 10, pad, maxY);
-                if (overlapsForbidden(x, y, btnW, btnH, forbidden)) y = clamp(forbidden.y2 + 10, pad, maxY);
-            }
-        }
-
-        noBtnRun.style.left = x + "px";
-        noBtnRun.style.top = y + "px";
-
-        const scale = Math.min(1.18, 1 + noCount * 0.03);
-        yesBtn.style.transform = `scale(${scale})`;
-
-        noBtnRun.textContent = texts[Math.min(texts.length - 1, noCount - 1)];
-    }
-
-
-    function enableRunMode() {
-        if (runEnabled) return;
-        runEnabled = true;
-
-        noBtnStatic.style.visibility = "hidden";
-
-        noBtnRun.style.display = "inline-flex";
-        noBtnRun.textContent = "No 🙈";
-
-        requestAnimationFrame(() => {
-            placeRunNearStatic();
-            requestAnimationFrame(() => moveRunButton());
-        });
-    }
-
-    // first "No" triggers run mode
-    noBtnStatic.addEventListener("mouseover", (e) => {
-        e.preventDefault();
-        enableRunMode();
+    noStatic.addEventListener("mouseenter", () => {
+        enabled = true;
+        noStatic.style.visibility = "hidden";
+        noRun.style.display = "block";
+        moveNo();
     });
 
-    noBtnRun.addEventListener("mouseenter", moveRunButton);
-    noBtnRun.addEventListener("pointerdown", (e) => {
-        e.preventDefault();
-        moveRunButton();
-    });
-    noBtnRun.addEventListener("click", (e) => {
-        e.preventDefault();
-        moveRunButton();
-    });
-
-    function handleResize() {
-        if (!runEnabled) return;
-
-        const stageRect = stage.getBoundingClientRect();
-        const x = parseFloat(noBtnRun.style.left || "0");
-        const y = parseFloat(noBtnRun.style.top || "0");
-
-        const newX = clamp(x, 8, stageRect.width - noBtnRun.offsetWidth - 8);
-        let newY;
-        if (isMobile()) {
-            const extraTop = Math.round(stageRect.height * 100);
-            const extraBottom = Math.round(stageRect.height * 0.75);
-            const minY = -extraTop;
-            const maxYOut = (stageRect.height - noBtnRun.offsetHeight) + extraBottom;
-            newY = clamp(y, minY, maxYOut);
-        } else {
-            newY = clamp(y, 8, stageRect.height - noBtnRun.offsetHeight - 8);
-        }
-
-
-        noBtnRun.style.left = newX + "px";
-        noBtnRun.style.top = newY + "px";
+    function moveNo() {
+        if (!enabled) return;
+        const r = stage.getBoundingClientRect();
+        noRun.style.left = Math.random() * (r.width - 80) + "px";
+        noRun.style.top = Math.random() * (r.height - 40) + "px";
     }
 
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("orientationchange", () => setTimeout(handleResize, 150));
-
-    const photoWrap = document.getElementById("photoWrap");
-    const photo = document.getElementById("photo");
+    noRun.addEventListener("mouseenter", moveNo);
+    noRun.addEventListener("click", moveNo);
 
     yesBtn.addEventListener("click", () => {
-        msg.style.display = "block";
-        stage.style.display = "none";
         document.getElementById("intro").style.display = "none";
-
-        // ✅ show framed image
-        if (IMG_URL && IMG_URL.startsWith("http")) {
-            photo.src = IMG_URL;
-            photoWrap.style.display = "block";
-        }
-
-        makeHearts(42);
-        for (let i = 0; i < 18; i++) {
-            setTimeout(() => sparkle(
-                Math.random() * window.innerWidth,
-                Math.random() * window.innerHeight * 0.7
-            ), i * 60);
-        }
-        document.title = "💘 She said YES!";
+        stage.style.display = "none";
+        document.getElementById("msg").style.display = "block";
+        document.getElementById("photoWrap").style.display = "block";
+        document.title = "She said yes";
     });
-
-
-    // ---- name font animation ----
-    const fonts = [
-        "'Pacifico', cursive",
-        "'Dancing Script', cursive",
-        "'Playfair Display', serif",
-        "'Montserrat', sans-serif",
-        "'Great Vibes', cursive"
-    ];
-    let fontIndex = 0;
-    setInterval(() => {
-        fontIndex = (fontIndex + 1) % fonts.length;
-        nameEl.style.fontFamily = fonts[fontIndex];
-    }, 1000);
 </script>
+
 </body>
 </html>
